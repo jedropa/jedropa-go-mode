@@ -1,0 +1,20 @@
+{
+  "name": "jedropa-go-mode",
+  "displayName": "Jedropa Go Mode",
+  "version": "0.1.0",
+  "description": "Working style for Go programs in Docker: Go modules, net/http, pgx and pgvector, slog, gofmt, gofumpt, go vet, golangci-lint, go test -race, govulncheck, GitHub Flow with PRs into test, chief of staff, supervisors, memory, worker, QA gate, and publication.",
+  "author": { "name": "Jedropa" },
+  "repository": "https://github.com/jedropa/jedropa-go-mode",
+  "keywords": ["jedropa", "go", "golang", "net/http", "pgx", "pgvector", "golangci-lint", "govulncheck"],
+  "skills": "./skills/",
+  "agents": [
+    "./agents/jedropa-go-agent.md",
+    "./agents/jedropa-go-content-supervisor.md",
+    "./agents/jedropa-go-cos.md",
+    "./agents/jedropa-go-delivery-supervisor.md",
+    "./agents/jedropa-go-memory.md",
+    "./agents/jedropa-go-publication.md",
+    "./agents/jedropa-go-qa.md",
+    "./agents/jedropa-go-research.md"
+  ]
+}

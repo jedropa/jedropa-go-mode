@@ -1,0 +1,14 @@
+{
+  "name": "jedropa-go-mode",
+  "owner": { "name": "Jedropa" },
+  "metadata": {
+    "description": "Working style for Go programs built with Go modules, Docker, and Cursor"
+  },
+  "plugins": [
+    {
+      "name": "jedropa-go-mode",
+      "source": ".",
+      "description": "Working style for Go programs: Go modules, net/http, pgx and pgvector, free CI (gofmt, gofumpt, go vet, golangci-lint, go test -race, govulncheck, go build), GitHub Flow, chief of staff, supervisors, memory, worker, publication, and a QA gate."
+    }
+  ]
+}

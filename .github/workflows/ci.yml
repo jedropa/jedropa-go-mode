@@ -1,0 +1,49 @@
+# CI for the jedropa-go-mode repo. It checks the starter template in
+# skills/jedropa-go-mode/references/app-template with the same steps the
+# starter's own CI runs. Job name "verify". Free GitHub-hosted runner. No secrets.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore:
+      - main
+      - test
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: skills/jedropa-go-mode/references/app-template
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: skills/jedropa-go-mode/references/app-template/go.mod
+          cache-dependency-path: skills/jedropa-go-mode/references/app-template/go.mod
+
+      - name: Install dev tools
+        run: |
+          go install mvdan.cc/gofumpt@v0.12.0
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b "$(go env GOPATH)/bin" v2.16.0
+
+      - name: Full verify bar
+        run: ./scripts/verify.sh
+
+      - name: Skills start with the Go-only prefix
+        working-directory: .
+        run: |
+          fail=0
+          for f in skills/*/SKILL.md agents/*.md; do
+            if ! grep -q 'Go only (Jedropa Go bot)\.' "$f"; then
+              echo "missing prefix: $f"; fail=1
+            fi
+          done
+          exit $fail

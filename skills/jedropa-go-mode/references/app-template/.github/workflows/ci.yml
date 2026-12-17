@@ -1,0 +1,65 @@
+# CI for a Jedropa Go app. Free GitHub-hosted runner. No secrets.
+# One job named "verify": the same steps as scripts/verify.sh.
+# Load tests (k6, vegeta) and benchmarks are manual and are not run here.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore:
+      - main
+      - test
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.mod
+
+      - name: Install dev tools
+        run: |
+          go install mvdan.cc/gofumpt@v0.12.0
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b "$(go env GOPATH)/bin" v2.16.0
+
+      - name: Download modules
+        run: go mod download
+
+      - name: gofmt
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then echo "$unformatted"; exit 1; fi
+
+      - name: gofumpt
+        run: |
+          unformatted="$(gofumpt -l .)"
+          if [ -n "$unformatted" ]; then echo "$unformatted"; exit 1; fi
+
+      - name: go mod tidy -diff
+        run: go mod tidy -diff
+
+      - name: go mod verify
+        run: go mod verify
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: golangci-lint
+        run: golangci-lint run ./...
+
+      - name: go test -race
+        run: go test -race -cover ./...
+
+      - name: govulncheck
+        run: govulncheck ./...
+
+      - name: go build
+        run: go build ./...

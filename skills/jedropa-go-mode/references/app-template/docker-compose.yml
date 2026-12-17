@@ -1,0 +1,15 @@
+# Dev stack. One app service, code bind-mounted, sleeps so you can exec in.
+# A database or reranker service is a separate, approved slice (new Compose service = ask first).
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      HTTP_ADDR: ":8080"
+    command: sleep infinity
